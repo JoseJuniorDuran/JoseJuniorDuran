@@ -25,7 +25,7 @@
 </p>
 
 <details>
-<summary><b>🇬🇧 Read it in English</b></summary>
+<summary><b>🌐 Read it in English</b></summary>
 <br />
 
 **Who I am.** I'm José Junior Durán Contreras, a **Full Stack web & mobile software developer** from the **Dominican Republic**. I focus on building secure, scalable and efficient solutions. I'm currently studying Software Development at **ITLA (Instituto Tecnológico de Las Américas)**, strengthening my foundations in architecture, best practices and security.

@@ -73,7 +73,3 @@
   <a href="https://www.linkedin.com/in/jose-junior-duran-contreras"><picture><source media="(max-width: 600px)" srcset="assets/movil/linkedin.svg" /><img src="assets/linkedin.svg" width="49%" alt="LinkedIn: José Junior Durán Contreras" /></picture></a>
   <a href="mailto:josejuniorduran13@gmail.com"><picture><source media="(max-width: 600px)" srcset="assets/movil/correo.svg" /><img src="assets/correo.svg" width="49%" alt="Correo: josejuniorduran13@gmail.com" /></picture></a>
 </p>
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=JoseJuniorDuran&label=visitas%20al%20perfil&color=2F6BFF&style=flat-square" alt="Visitas al perfil" />
-</p>

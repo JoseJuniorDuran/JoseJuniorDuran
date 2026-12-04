@@ -2,7 +2,8 @@
   Perfil de José Junior Durán Contreras.
   Las imágenes de assets/ son SVG generados por scripts/generar_imagenes.py
   (assets/movil/ son las versiones para pantallas de 600 px o menos).
-  Las tarjetas de actividad se regeneran solas cada día (.github/workflows/actividad.yml).
+  Las tarjetas de actividad y la serpiente (dibujada con Platane/snk) se regeneran solas
+  cada día (.github/workflows/actividad.yml).
 -->
 
 <p align="center">
@@ -59,6 +60,13 @@
   <picture>
     <source media="(max-width: 600px)" srcset="assets/movil/actividad.svg" />
     <img src="assets/actividad.svg" width="100%" alt="Mi actividad en GitHub de los últimos 12 meses: contribuciones, rachas y repositorios públicos. Se actualiza sola cada día." />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/movil/serpiente.svg" />
+    <img src="assets/serpiente.svg" width="100%" alt="Animación: una serpiente recorre mi gráfica de contribuciones de GitHub del último año y se come cada día con código. Se actualiza sola cada día." />
   </picture>
 </p>
 

@@ -1,0 +1,44 @@
+name: Actualizar actividad
+
+on:
+  schedule:
+    - cron: "17 10 * * *" # todos los días, 6:17 a. m. en República Dominicana
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/actividad.mjs"
+      - "scripts/fuentes.css"
+      - ".github/workflows/actividad.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actividad
+  cancel-in-progress: false
+
+jobs:
+  actividad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generar assets/actividad.svg
+        run: node scripts/actividad.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+      - name: Guardar si cambió
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/actividad.svg
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "Actualizar actividad"
+            git push
+          fi

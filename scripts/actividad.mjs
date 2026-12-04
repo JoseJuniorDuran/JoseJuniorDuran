@@ -1,7 +1,7 @@
 // Genera assets/actividad.svg con datos reales de GitHub.
 // Lo ejecuta cada día .github/workflows/actividad.yml (necesita GITHUB_TOKEN).
 // Usa las mismas fuentes que el resto de imágenes (scripts/fuentes.css, lo crea generar_imagenes.py).
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -122,12 +122,7 @@ export function render(u, hoy = new Date()) {
     b.push(`<text x="${P}" y="${y0 + f * paso + 10.5}" font-size="12" font-weight="500" fill="${TENUE}">${d}</text>`);
   });
 
-  const fecha = new Intl.DateTimeFormat('es-DO', {
-    timeZone: 'America/Santo_Domingo',
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-  }).format(hoy);
+  const fecha = fechaRD(hoy);
   b.push(`<path d="M${P} ${H - 62}h${W - 2 * P}" stroke="#fff" stroke-opacity=".08"/>`);
   b.push(`<text x="${P}" y="${H - 32}" font-size="13" fill="${TENUE}">Actualizado el ${fecha} · se genera solo cada día</text>`);
   const lx = W - P - 5 * paso - 34;
@@ -137,11 +132,106 @@ export function render(u, hoy = new Date()) {
   });
   b.push(`<text x="${lx + 5 * paso + 7}" y="${H - 32}" font-size="13" fill="${TENUE}">Más</text>`);
 
-  const titulo =
+  return marco(W, H, 24, b, tituloAlt(u, actual, mejor, fecha), [
+    ['o1', 900, 60, 360, 'ob'],
+    ['o2', 80, H, 320, 'oc'],
+  ]);
+}
+
+// Versión para celular: 480 px, cifras en 2 x 2 y las últimas 25 semanas
+export function renderMovil(u, hoy = new Date()) {
+  const cal = u.contributionsCollection.contributionCalendar;
+  const dias = cal.weeks.flatMap((s) => s.contributionDays);
+  const { actual, mejor } = rachas(dias);
+  const W = 480;
+  const P = 28;
+  const b = [];
+  b.push(
+    `<text x="${P}" y="74" font-size="38"><tspan class="h" font-weight="800" fill="${BLANCO}" letter-spacing="-0.8">Mi </tspan>` +
+      `<tspan class="s" font-weight="400" fill="${ACENTO}" font-size="44">actividad</tspan></text>`,
+  );
+  const stats = [
+    [fmt(cal.totalContributions), '', 'Contribuciones (12 meses)'],
+    [fmt(actual), diasTxt(actual), 'Racha actual'],
+    [fmt(mejor), diasTxt(mejor), 'Mejor racha'],
+    [fmt(u.repositories.totalCount), '', 'Repos públicos'],
+  ];
+  const cw = (W - 2 * P - 12) / 2;
+  stats.forEach(([num, unidad, etiqueta], i) => {
+    const x = P + (i % 2) * (cw + 12);
+    const y = 100 + Math.floor(i / 2) * (92 + 12);
+    b.push(`<rect x="${x}" y="${y}" width="${cw}" height="92" rx="16" fill="#fff" fill-opacity=".045" stroke="#fff" stroke-opacity=".1"/>`);
+    b.push(
+      `<text x="${x + 18}" y="${y + 46}" font-size="32"><tspan class="h" font-weight="800" fill="${BLANCO}" letter-spacing="-0.7">${num}</tspan>` +
+        (unidad ? `<tspan font-size="14" font-weight="500" fill="${CUERPO}"> ${unidad}</tspan>` : '') +
+        `</text>`,
+    );
+    b.push(`<text x="${x + 18}" y="${y + 72}" font-size="13" font-weight="500" fill="${CUERPO}">${etiqueta}</text>`);
+  });
+
+  const semanas = cal.weeks.slice(-25);
+  const x0 = P + 32;
+  const y0 = 346;
+  const paso = 15;
+  const etiquetas = [];
+  semanas.forEach((sem, w) => {
+    const primero = sem.contributionDays[0];
+    if (!primero) return;
+    const mes = Number(primero.date.slice(5, 7)) - 1;
+    if (etiquetas.at(-1)?.mes !== mes) etiquetas.push({ w, mes });
+  });
+  etiquetas
+    .filter((e, i) => (etiquetas[i + 1]?.w ?? Infinity) - e.w >= 3)
+    .forEach(({ w, mes }) => {
+      b.push(`<text x="${x0 + w * paso}" y="${y0 - 11}" font-size="11.5" font-weight="500" fill="${TENUE}">${MESES[mes]}</text>`);
+    });
+  semanas.forEach((sem, w) => {
+    for (const d of sem.contributionDays) {
+      const fila = new Date(`${d.date}T12:00:00Z`).getUTCDay();
+      const [color, op] = NIVEL[d.contributionLevel] ?? NIVEL.NONE;
+      b.push(`<rect x="${x0 + w * paso}" y="${y0 + fila * paso}" width="12" height="12" rx="3" fill="${color}" fill-opacity="${op}"/>`);
+    }
+  });
+  [['lun', 1], ['mié', 3], ['vie', 5]].forEach(([d, f]) => {
+    b.push(`<text x="${P}" y="${y0 + f * paso + 10}" font-size="11.5" font-weight="500" fill="${TENUE}">${d}</text>`);
+  });
+  const fecha = fechaRD(hoy);
+  const H = y0 + 7 * paso + 84;
+  b.push(`<path d="M${P} ${H - 54}h${W - 2 * P}" stroke="#fff" stroke-opacity=".08"/>`);
+  b.push(`<text x="${P}" y="${H - 26}" font-size="12" fill="${TENUE}">Actualizado el ${fecha}</text>`);
+  const lx = W - P - 5 * 14 - 26;
+  b.push(`<text x="${lx - 8}" y="${H - 26}" font-size="12" fill="${TENUE}" text-anchor="end">Menos</text>`);
+  Object.values(NIVEL).forEach(([color, op], i) => {
+    b.push(`<rect x="${lx + i * 14}" y="${H - 36}" width="11" height="11" rx="3" fill="${color}" fill-opacity="${op}"/>`);
+  });
+  b.push(`<text x="${lx + 5 * 14 + 5}" y="${H - 26}" font-size="12" fill="${TENUE}">Más</text>`);
+  return marco(W, H, 20, b, tituloAlt(u, actual, mejor, fecha), [
+    ['o1', 430, 40, 260, 'ob'],
+    ['o2', 40, H, 240, 'oc'],
+  ]);
+}
+
+function fechaRD(hoy) {
+  return new Intl.DateTimeFormat('es-DO', {
+    timeZone: 'America/Santo_Domingo',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).format(hoy);
+}
+
+function tituloAlt(u, actual, mejor, fecha) {
+  const cal = u.contributionsCollection.contributionCalendar;
+  return (
     `Mi actividad en GitHub: ${fmt(cal.totalContributions)} contribuciones en los últimos 12 meses, ` +
     `racha actual de ${actual} ${diasTxt(actual)}, mejor racha de ${mejor} ${diasTxt(mejor)}, ` +
-    `${u.repositories.totalCount} repositorios públicos. Actualizado el ${fecha}.`;
+    `${u.repositories.totalCount} repositorios públicos. Actualizado el ${fecha}.`
+  );
+}
+
+function marco(W, H, rx, b, titulo, orbes) {
   const fuentes = readFileSync(join(RAIZ, 'scripts', 'fuentes.css'), 'utf8').trim();
+  const circulos = orbes.map(([c, x, y, r, g]) => `<circle class="${c}" cx="${x}" cy="${y}" r="${r}" fill="url(#${g})"/>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="ti">
 <title id="ti">${titulo}</title>
 <style>${fuentes}text{font-family:JDSans,'Segoe UI',system-ui,sans-serif}.h{font-family:JDHead,'Segoe UI',system-ui,sans-serif}.s{font-family:JDSerif,Georgia,serif}.o1{animation:o1 18s ease-in-out infinite alternate}.o2{animation:o2 22s ease-in-out infinite alternate}@keyframes o1{to{transform:translate(-90px,50px)}}@keyframes o2{to{transform:translate(80px,-40px)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
@@ -153,11 +243,11 @@ export function render(u, hoy = new Date()) {
 <pattern id="rj" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".04"/></pattern>
 <radialGradient id="fd" cx=".85" cy="0" r="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <mask id="mr"><rect width="${W}" height="${H}" fill="url(#fd)"/></mask>
-<clipPath id="cl"><rect width="${W}" height="${H}" rx="24"/></clipPath>
+<clipPath id="cl"><rect width="${W}" height="${H}" rx="${rx}"/></clipPath>
 </defs>
-<g clip-path="url(#cl)"><rect width="${W}" height="${H}" fill="url(#bg)"/><circle class="o1" cx="900" cy="60" r="360" fill="url(#ob)"/><circle class="o2" cx="80" cy="${H}" r="320" fill="url(#oc)"/><rect width="${W}" height="${H}" fill="url(#rj)" mask="url(#mr)"/></g>
+<g clip-path="url(#cl)"><rect width="${W}" height="${H}" fill="url(#bg)"/>${circulos}<rect width="${W}" height="${H}" fill="url(#rj)" mask="url(#mr)"/></g>
 ${b.join('\n')}
-<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="23.5" fill="none" stroke="url(#bd)"/>
+<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="${rx - 0.5}" fill="none" stroke="url(#bd)"/>
 </svg>
 `;
 }
@@ -165,5 +255,7 @@ ${b.join('\n')}
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const u = await datos();
   writeFileSync(join(RAIZ, 'assets', 'actividad.svg'), render(u));
-  console.log('assets/actividad.svg actualizado');
+  mkdirSync(join(RAIZ, 'assets', 'movil'), { recursive: true });
+  writeFileSync(join(RAIZ, 'assets', 'movil', 'actividad.svg'), renderMovil(u));
+  console.log('assets/actividad.svg y assets/movil/actividad.svg actualizados');
 }

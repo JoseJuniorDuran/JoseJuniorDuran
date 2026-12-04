@@ -209,12 +209,35 @@ def vidrio(x, y, w, h, rx=18, op=".045"):
     )
 
 
-def chip(x, y, texto, ref, color, tam=14, alto=38):
-    w = 12 + 18 + 9 + medir(texto, tam, 500) + 14
-    out = vidrio(x, y, round(w, 1), alto, rx=12)
-    out += marca(ref, x + 12, y + (alto - 18) / 2, 18, color)
-    out += t(x + 39, y + alto / 2 + tam * 0.36, texto, tam, 500, SUAVE)
+def ancho_chip(texto, tam=14, logo_tam=18):
+    return 12 + logo_tam + 9 + medir(texto, tam, 500) + 14
+
+
+def chip(x, y, texto, ref, color, tam=14, alto=38, logo_tam=18):
+    w = ancho_chip(texto, tam, logo_tam)
+    out = vidrio(x, y, round(w, 1), alto, rx=12 if alto >= 36 else 11)
+    out += marca(ref, x + 12, y + (alto - logo_tam) / 2, logo_tam, color)
+    out += t(x + 12 + logo_tam + 9, y + alto / 2 + tam * 0.36, texto, tam, 500, SUAVE)
     return out, w
+
+
+def repartir(items, ancho_disp, tam=14, logo_tam=18, hueco=8):
+    """Reparte chips en líneas; si se puede, parejo (4 + 3 en vez de 6 + 1)."""
+    lineas, x = [[]], 0.0
+    for item in items:
+        w = ancho_chip(item[0], tam, logo_tam)
+        if lineas[-1] and x + w > ancho_disp:
+            lineas.append([])
+            x = 0.0
+        lineas[-1].append(item)
+        x += w + hueco
+    por_linea = -(-len(items) // len(lineas))
+    parejas = [items[i : i + por_linea] for i in range(0, len(items), por_linea)]
+    if len(parejas) == len(lineas) and all(
+        sum(ancho_chip(it[0], tam, logo_tam) for it in ln) + hueco * (len(ln) - 1) <= ancho_disp for ln in parejas
+    ):
+        return parejas
+    return lineas
 
 
 ESTILO = (
@@ -258,9 +281,60 @@ def marco(w, h, cuerpo, titulo_alt, orbes, css="", rx=24, rejilla=True):
 
 
 def guardar(nombre, svg):
-    with open(os.path.join(SALIDA, nombre), "w", encoding="utf-8", newline="\n") as f:
+    ruta = os.path.join(SALIDA, nombre)
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    with open(ruta, "w", encoding="utf-8", newline="\n") as f:
         f.write(svg)
     print(f"{nombre}: {len(svg.encode()) / 1024:.0f} KB")
+
+
+# ---------------------------------------------------------------- textos compartidos
+def segs_banner():
+    return [
+        seg("Desarrollador "),
+        seg("Full Stack web y móvil", 600, SUAVE),
+        seg(" y estudiante de Desarrollo de Software en el "),
+        seg("ITLA", 600, SUAVE),
+        seg("."),
+    ]
+
+
+def segs_quien_soy():
+    return [
+        seg("Soy "),
+        seg("José Junior Durán Contreras", 600, BLANCO),
+        seg(", desarrollador de software "),
+        seg("Full Stack web y móvil", 600, BLANCO),
+        seg(" de "),
+        seg("República Dominicana", 600, BLANCO),
+        seg(". Me enfoco en construir soluciones seguras, escalables y eficientes. Actualmente estudio Desarrollo de Software en el "),
+        seg("ITLA (Instituto Tecnológico de Las Américas)", 600, BLANCO),
+        seg(", donde fortalezco mis bases en arquitectura, buenas prácticas y seguridad."),
+    ]
+
+
+TARJETAS = [
+    ("monitor-smartphone", "Interfaces claras", "Pantallas web y móviles rápidas, accesibles y fáciles de entender desde el primer toque."),
+    ("server", "Backend sólido", "APIs REST y datos con Node.js, Python y PostgreSQL, listos para usuarios reales."),
+    ("shield-check", "Seguridad primero", "Autenticación, permisos y datos protegidos desde el diseño. Me apasiona el hacking ético."),
+    ("code-xml", "Código mantenible", "SOLID, clean code y una arquitectura pensada para crecer sin romperse."),
+]
+FRASE = "La simplicidad es la máxima sofisticación."
+NOTA_VISION = (
+    "Aplico principios SOLID y clean code, pienso en la seguridad desde el primer día "
+    "y siempre estoy aprendiendo nuevas tecnologías."
+)
+
+
+def segs_sub_vision():
+    return [seg("El código no solo debe funcionar: debe ser "), seg("legible, eficiente y escalable.", 600, BLANCO)]
+
+
+def segs_contacto():
+    return [
+        seg("Mi bandeja de entrada está siempre abierta para "),
+        seg("nuevas ideas, proyectos u oportunidades.", 600, BLANCO),
+    ]
 
 
 # ---------------------------------------------------------------- imágenes
@@ -297,14 +371,7 @@ def banner():
     for i, ln in enumerate(lineas):
         b.append(rica(P, 232 + i * 62, ln, tam))
     print("  ancho titular:", max(round(ancho(ln, tam)) for ln in lineas))
-    seg_p = [
-        seg("Desarrollador "),
-        seg("Full Stack web y móvil", 600, SUAVE),
-        seg(" y estudiante de Desarrollo de Software en el "),
-        seg("ITLA", 600, SUAVE),
-        seg("."),
-    ]
-    txt, _ = parrafo(P, 404, seg_p, 17.5, 500, 28)
+    txt, _ = parrafo(P, 404, segs_banner(), 17.5, 500, 28)
     b.append(txt)
 
     # cuadrícula de logos
@@ -339,33 +406,17 @@ def sobre_mi():
     y = 104
     b.append(titulo(P, y, [("Quién ", "h"), ("soy", "s")]))
     y += 48
-    segs = [
-        seg("Soy "),
-        seg("José Junior Durán Contreras", 600, BLANCO),
-        seg(", desarrollador de software "),
-        seg("Full Stack web y móvil", 600, BLANCO),
-        seg(" de "),
-        seg("República Dominicana", 600, BLANCO),
-        seg(". Me enfoco en construir soluciones seguras, escalables y eficientes. Actualmente estudio Desarrollo de Software en el "),
-        seg("ITLA (Instituto Tecnológico de Las Américas)", 600, BLANCO),
-        seg(", donde fortalezco mis bases en arquitectura, buenas prácticas y seguridad."),
-    ]
-    txt, y = parrafo(P, y, segs, 18.5, W - 2 * P, 31)
+    txt, y = parrafo(P, y, segs_quien_soy(), 18.5, W - 2 * P, 31)
     b.append(txt)
 
     y += 52
     b.append(titulo(P, y, [("Qué ", "h"), ("hago", "s")]))
     y += 34
-    tarjetas = [
-        ("monitor-smartphone", "Interfaces claras", "Pantallas web y móviles rápidas, accesibles y fáciles de entender desde el primer toque."),
-        ("server", "Backend sólido", "APIs REST y modelos de datos con Node.js, Python y PostgreSQL que aguantan usuarios reales."),
-        ("shield-check", "Seguridad primero", "Autenticación, permisos y datos protegidos desde el diseño. Me apasiona el hacking ético."),
-        ("code-xml", "Código mantenible", "Principios SOLID, clean code y una arquitectura pensada para crecer sin romperse."),
-    ]
     gap = 16
     cw = (W - 2 * P - gap) / 2
-    ch = 140
-    for i, (ic, tit, desc) in enumerate(tarjetas):
+    lineas_max = max(len(envolver([seg(d)], 15, cw - 90 - 24)) for _, _, d in TARJETAS)
+    ch = 75 + 22.5 * (lineas_max - 1) + 30
+    for i, (ic, tit, desc) in enumerate(TARJETAS):
         x = P + (i % 2) * (cw + gap)
         yy = y + (i // 2) * (ch + gap)
         b.append(vidrio(x, yy, cw, ch))
@@ -399,14 +450,13 @@ def vision():
     qx = cx + 56
     qw = max(medir(f, q_tam, 400, "s") for f in frases)
     qy = cy + 124
-    sub = [seg("El código no solo debe funcionar: debe ser "), seg("legible, eficiente y escalable.", 600, BLANCO)]
+    sub = segs_sub_vision()
     sub_w = max(qw, 430)
     nx = qx + sub_w + 64
     nota_w = cx + cwid - 44 - nx
     print(f"  visión: frase {qw:.0f}px, nota {nota_w:.0f}px")
     sub_txt, sub_fin = parrafo(qx, qy + 100, sub, 18, sub_w, 28)
-    nota = [seg("Aplico principios SOLID y clean code, pienso en la seguridad desde el primer día y siempre estoy aprendiendo nuevas tecnologías.", 400, CUERPO)]
-    nota_txt, nota_fin = parrafo(nx, qy + 40, nota, 15, nota_w, 24)
+    nota_txt, nota_fin = parrafo(nx, qy + 40, [seg(NOTA_VISION)], 15, nota_w, 24)
     chei = max(sub_fin, nota_fin) - 28 + 52 - cy
     b.append(vidrio(cx, cy, cwid, chei, rx=22))
     b.append(t(cx + 46, cy + 142, "“", 140, 400, ACENTO, fam="s", extra=' opacity=".85"'))
@@ -463,26 +513,8 @@ def stack():
     x0 = P + col + 20
     xmax = W - P - 20
     filas = []
-
-    def ancho_chip(texto):
-        return 12 + 18 + 9 + medir(texto, 14, 500) + 14
-
     for ic, nombre, items in STACK:
-        lineas, x = [[]], x0
-        for item in items:
-            w = ancho_chip(item[0])
-            if lineas[-1] and x + w > xmax:
-                lineas.append([])
-                x = x0
-            lineas[-1].append(item)
-            x += w + 8
-        # repartir parejo entre las líneas (4 + 3 en vez de 6 + 1) si cabe
-        por_linea = -(-len(items) // len(lineas))
-        parejas = [items[i : i + por_linea] for i in range(0, len(items), por_linea)]
-        if len(parejas) == len(lineas) and all(
-            sum(ancho_chip(it[0]) for it in ln) + 8 * (len(ln) - 1) <= xmax - x0 for ln in parejas
-        ):
-            lineas = parejas
+        lineas = repartir(items, xmax - x0)
         alto = 16 * 2 + len(lineas) * 38 + (len(lineas) - 1) * 8
         filas.append((ic, nombre, lineas, y, alto))
         y += alto
@@ -515,11 +547,7 @@ def contacto():
     b.append(titulo(P, 112, [("Construyamos", "h")], 56))
     b.append(titulo(P, 176, [("algo ", "h"), ("juntos.", "s")], 56))
     rx0 = 590
-    seg_p = [
-        seg("Mi bandeja de entrada está siempre abierta para "),
-        seg("nuevas ideas, proyectos u oportunidades.", 600, BLANCO),
-    ]
-    d, yy = parrafo(rx0, 92, seg_p, 18, W - P - rx0, 29)
+    d, yy = parrafo(rx0, 92, segs_contacto(), 18, W - P - rx0, 29)
     b.append(d)
     pista = "Escríbeme por LinkedIn o por correo"
     b.append(t(rx0, yy + 16, pista, 14, 500, TENUE))
@@ -553,8 +581,200 @@ def boton(nombre, texto, ficha, alt):
     guardar(nombre, marco(W, H, "".join(b), alt, [("o1", W, 0, 90, "ob")], rx=14, rejilla=False))
 
 
+# ---------------------------------------------------------------- versión celular (480 px, una columna)
+MW, MP = 480, 28
+
+
+def banner_movil():
+    W = MW
+    b = []
+    b.append(f'<rect x="{MP}" y="30" width="42" height="42" rx="13" fill="#2F6BFF"/>')
+    b.append(t(MP + 21, 59, "jd", 28, 400, "#FFFFFF", fam="s", anchor="middle"))
+    b.append(t(MP + 56, 47, "José Junior Durán Contreras", 15, 600, BLANCO))
+    b.append(t(MP + 56, 66, "@JoseJuniorDuran", 12.5, 400, TENUE))
+    lugar = "República Dominicana"
+    cw = 12 + 15 + 8 + medir(lugar, 13, 500) + 14
+    b.append(vidrio(MP, 92, round(cw, 1), 30, rx=15))
+    b.append(icono("map-pin", MP + 12, 99.5, 15, ACENTO, 1.8))
+    b.append(t(MP + 35, 111.5, lugar, 13, 500, SUAVE))
+    b.append(t(MP, 168, "SOFTWARE DEVELOPER · FULL STACK", 11.5, 600, ACENTO, ls=1.8))
+    tam = 42
+    lineas = [
+        [seg("Construyo software", 800, BLANCO, "h")],
+        [seg("seguro, escalable", 800, BLANCO, "h")],
+        [seg("y ", 800, BLANCO, "h"), seg("eficiente.", 400, ACENTO, "s", round(tam * 1.18, 1))],
+    ]
+    for i, ln in enumerate(lineas):
+        b.append(rica(MP, 216 + i * 46, ln, tam))
+    print("  ancho titular celular:", max(round(ancho(ln, tam)) for ln in lineas))
+    txt, yy = parrafo(MP, 352, segs_banner(), 16, W - 2 * MP, 26)
+    b.append(txt)
+    lado, gap = 74, 13
+    gy = yy - 26 + 34
+    for i, (slug, color) in enumerate(DESTACADOS):
+        x = MP + (i % 5) * (lado + gap)
+        y = gy + (i // 5) * (lado + gap)
+        b.append(
+            f'<g class="tl" style="animation-delay:{0.15 + i * 0.07:.2f}s">'
+            + vidrio(x, y, lado, lado, rx=19)
+            + logo(slug, x + (lado - 32) / 2, y + (lado - 32) / 2, 32, color)
+            + "</g>"
+        )
+    H = int(gy + 2 * lado + gap + 34)
+    css = (
+        ".tl{animation:sube .8s cubic-bezier(.2,.7,.2,1) both}"
+        "@keyframes sube{from{opacity:0;transform:translateY(12px)}}"
+    )
+    orbes = [("o1", 420, 20, 260, "ob"), ("o2", 470, H - 40, 220, "oc"), ("o3", 40, H, 240, "ov")]
+    alt = (
+        "José Junior Durán Contreras — Software Developer Full Stack (web y móvil) en República Dominicana. "
+        "Construyo software seguro, escalable y eficiente."
+    )
+    guardar("movil/banner.svg", marco(W, H, "".join(b), alt, orbes, css, rx=20))
+
+
+def sobre_mi_movil():
+    W = MW
+    b = []
+    y = 74
+    b.append(titulo(MP, y, [("Quién ", "h"), ("soy", "s")], 38))
+    y += 40
+    txt, y = parrafo(MP, y, segs_quien_soy(), 16.5, W - 2 * MP, 27)
+    b.append(txt)
+    y += 44
+    b.append(titulo(MP, y, [("Qué ", "h"), ("hago", "s")], 38))
+    y += 26
+    for ic, tit, desc in TARJETAS:
+        lineas = envolver([seg(desc)], 14.5, W - 2 * MP - 78 - 20)
+        ch = 66 + 21 * (len(lineas) - 1) + 24
+        b.append(vidrio(MP, y, W - 2 * MP, ch, rx=16))
+        b.append(
+            f'<rect x="{MP + 20}" y="{y + 20}" width="42" height="42" rx="12" '
+            'fill="#4F8DFF" fill-opacity=".12" stroke="#8EC5FF" stroke-opacity=".28"/>'
+        )
+        b.append(icono(ic, MP + 31, y + 31, 20))
+        b.append(t(MP + 78, y + 42, tit, 16.5, 600, BLANCO))
+        for j, ln in enumerate(lineas):
+            b.append(rica(MP + 78, y + 66 + 21 * j, ln, 14.5))
+        y += ch + 12
+    H = int(y - 12 + 34)
+    orbes = [("o1", 430, 40, 260, "ob"), ("o2", 30, H - 30, 240, "oc")]
+    alt = "Quién soy y qué hago: interfaces claras, backend sólido, seguridad primero y código mantenible."
+    guardar("movil/sobre-mi.svg", marco(W, H, "".join(b), alt, orbes, rx=20))
+
+
+def vision_movil():
+    W = MW
+    b = []
+    y = 74
+    b.append(titulo(MP, y, [("Mi ", "h"), ("visión", "s")], 38))
+    cx, cy, cw = MP, y + 28, W - 2 * MP
+    dentro = cw - 48
+    frase = envolver([seg(FRASE, 400, BLANCO, "s")], 34, dentro)
+    cuerpo = []
+    cuerpo.append(t(cx + 20, cy + 92, "“", 104, 400, ACENTO, fam="s", extra=' opacity=".85"'))
+    qy = cy + 108
+    for j, ln in enumerate(frase):
+        cuerpo.append(rica(cx + 24, qy + 40 * j, ln, 34))
+    yy = qy + 40 * (len(frase) - 1) + 38
+    sub_txt, yy = parrafo(cx + 24, yy, segs_sub_vision(), 16, dentro, 25)
+    cuerpo.append(sub_txt)
+    linea_y = yy - 25 + 26
+    cuerpo.append(f'<path d="M{cx + 24} {linea_y}h{dentro}" stroke="#fff" stroke-opacity=".1"/>')
+    nota_txt, yy = parrafo(cx + 24, linea_y + 32, [seg(NOTA_VISION)], 14.5, dentro, 23)
+    cuerpo.append(nota_txt)
+    ch = yy - 23 + 30 - cy
+    b.append(vidrio(cx, cy, cw, ch, rx=18))
+    b.extend(cuerpo)
+    H = int(cy + ch + 34)
+    orbes = [("o1", 420, H - 80, 260, "ob"), ("o2", 40, 60, 200, "oc")]
+    alt = "Mi visión: “La simplicidad es la máxima sofisticación.” El código debe ser legible, eficiente y escalable."
+    guardar("movil/vision.svg", marco(W, H, "".join(b), alt, orbes, rx=20))
+
+
+def stack_movil():
+    W = MW
+    b = []
+    y = 74
+    b.append(titulo(MP, y, [("Mis ", "h"), ("herramientas", "s")], 38))
+    y += 28
+    top, pad = y, 18
+    x0 = MP + pad
+    disp = W - 2 * MP - 2 * pad
+    cuerpo = []
+    for i, (ic, nombre, items) in enumerate(STACK):
+        if i:
+            cuerpo.append(f'<path d="M{MP} {y}h{W - 2 * MP}" stroke="#fff" stroke-opacity=".07"/>')
+        cuerpo.append(icono(ic, x0, y + 18, 16, ACENTO, 1.8))
+        cuerpo.append(t(x0 + 26, y + 31, nombre, 15.5, 600, BLANCO))
+        ly = y + 46
+        lineas = repartir(items, disp, tam=13, logo_tam=16, hueco=7)
+        for ln in lineas:
+            x = x0
+            for texto, ref, color in ln:
+                c, w = chip(x, ly, texto, ref, color, tam=13, alto=34, logo_tam=16)
+                cuerpo.append(c)
+                x += w + 7
+            ly += 41
+        y = ly - 7 + 18
+    b.append(vidrio(MP, top, W - 2 * MP, y - top, rx=18, op=".035"))
+    b.extend(cuerpo)
+    H = int(y + 34)
+    orbes = [("o1", 430, 60, 260, "ob"), ("o2", 40, H - 60, 240, "oc")]
+    alt = "Mis herramientas: " + "; ".join(f"{n}: " + ", ".join(i[0] for i in items) for _, n, items in STACK) + "."
+    guardar("movil/stack.svg", marco(W, H, "".join(b), alt, orbes, rx=20))
+
+
+def contacto_movil():
+    W = MW
+    b = []
+    b.append(titulo(MP, 76, [("Construyamos", "h")], 40))
+    b.append(titulo(MP, 124, [("algo ", "h"), ("juntos.", "s")], 40))
+    d, yy = parrafo(MP, 170, segs_contacto(), 16, W - 2 * MP, 26)
+    b.append(d)
+    pista = "Toca una tarjeta para escribirme"
+    b.append(t(MP, yy + 8, pista, 13.5, 500, TENUE))
+    ax = MP + medir(pista, 13.5, 500) + 8
+    b.append(f'<g class="baja">{icono("arrow-down", ax, yy - 5, 15, ACENTO, 2)}</g>')
+    linea_y = yy + 34
+    b.append(f'<path d="M{MP} {linea_y}h{W - 2 * MP}" stroke="#fff" stroke-opacity=".08"/>')
+    d, fin = parrafo(MP, linea_y + 28, [seg("Software seguro, escalable y eficiente — desde República Dominicana.", 400, TENUE)], 13, W - 2 * MP, 20)
+    b.append(d)
+    H = int(fin - 20 + 30)
+    css = ".baja{animation:baja 1.6s ease-in-out infinite}@keyframes baja{50%{transform:translateY(4px)}}"
+    orbes = [("o1", 430, 20, 240, "ob"), ("o2", 60, H, 220, "oc")]
+    alt = "Construyamos algo juntos. Mi bandeja de entrada está siempre abierta para nuevas ideas, proyectos u oportunidades."
+    guardar("movil/contacto.svg", marco(W, H, "".join(b), alt, orbes, css, rx=20))
+
+
+def tarjeta_movil(nombre, etiqueta, valor, ficha, alt):
+    W, H = 240, 140
+    b = [ficha]
+    b.append(vidrio(W - 52, 22, 32, 32, rx=16, op=".06"))
+    b.append(icono("arrow-up-right", W - 44, 30, 16, SUAVE, 1.8))
+    b.append(t(18, 102, etiqueta, 11.5, 600, TENUE, ls=1.4))
+    b.append(t(18, 126, valor, 18, 600, BLANCO))
+    orbes = [("o1", 220, 0, 140, "ob"), ("o2", 20, 150, 120, "oc")]
+    guardar(nombre, marco(W, H, "".join(b), alt, orbes, rx=18, rejilla=False))
+
+
 def main():
     os.makedirs(SALIDA, exist_ok=True)
+    banner_movil()
+    sobre_mi_movil()
+    vision_movil()
+    stack_movil()
+    contacto_movil()
+    tarjeta_movil(
+        "movil/linkedin.svg", "LINKEDIN", "Ver perfil",
+        '<rect x="18" y="18" width="44" height="44" rx="12" fill="#0A66C2"/>' + logo("linkedin", 29, 29, 22, "#FFFFFF"),
+        "Abrir mi perfil de LinkedIn",
+    )
+    tarjeta_movil(
+        "movil/correo.svg", "CORREO", "Escríbeme",
+        '<rect x="18" y="18" width="44" height="44" rx="12" fill="#2F6BFF"/>' + icono("mail", 29, 29, 22, "#FFFFFF", 2),
+        "Escribirme un correo a josejuniorduran13@gmail.com",
+    )
     banner()
     sobre_mi()
     vision()

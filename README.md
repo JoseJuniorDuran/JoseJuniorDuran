@@ -5,12 +5,12 @@
 -->
 
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="José Junior Durán Contreras — Software Developer Full Stack (web y móvil) en República Dominicana. Construyo software seguro, escalable y eficiente." />
+  <img src="assets/banner.svg" width="100%" alt="José Junior Durán Contreras — Software Developer Full Stack (web y móvil) en República Dominicana. Construyo software seguro, escalable y eficiente. Stack principal: TypeScript, React, Next.js, Node.js, Python, PostgreSQL, Tailwind CSS, Docker y Git." />
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/jose-junior-duran-contreras"><img src="https://img.shields.io/badge/LinkedIn-0B1430?style=for-the-badge&logo=linkedin&logoColor=5AA2FF" alt="LinkedIn" /></a>
-  <a href="mailto:josejuniorduran13@gmail.com"><img src="https://img.shields.io/badge/Correo-0B1430?style=for-the-badge&logo=gmail&logoColor=5AA2FF" alt="Correo" /></a>
+  <a href="https://www.linkedin.com/in/jose-junior-duran-contreras"><img src="assets/boton-linkedin.svg" height="44" alt="LinkedIn" /></a>
+  <a href="mailto:josejuniorduran13@gmail.com"><img src="assets/boton-correo.svg" height="44" alt="Correo" /></a>
 </p>
 
 <p align="center">
@@ -35,19 +35,19 @@
 </details>
 
 <p align="center">
-  <img src="assets/vision.svg" width="100%" alt="Visión: “La simplicidad es la máxima sofisticación.” El código no solo debe funcionar: debe ser legible, eficiente y escalable." />
+  <img src="assets/vision.svg" width="100%" alt="Mi visión: “La simplicidad es la máxima sofisticación.” El código no solo debe funcionar: debe ser legible, eficiente y escalable." />
 </p>
 
 <p align="center">
-  <img src="assets/stack.svg" width="100%" alt="Stack. Lenguajes: Python, JavaScript, TypeScript, C++, C#, SQL, Bash. Frontend: React, Next.js, HTML5, CSS3, Tailwind CSS, Bootstrap, Sass. Backend y APIs: Node.js, Express, Flask, FastAPI, REST APIs. Bases de datos: PostgreSQL, MySQL, MongoDB, SQLite. DevOps y Cloud: Docker, AWS, Azure, Google Cloud, GitHub Actions, Linux, Nginx, Vercel. Ciberseguridad: Kali Linux, Wireshark, Burp Suite, Metasploit. Herramientas: Git, GitHub, VS Code, Postman, Figma, npm." />
+  <img src="assets/stack.svg" width="100%" alt="Mis herramientas. Lenguajes: Python, JavaScript, TypeScript, C++, C#, SQL, Bash. Frontend: React, Next.js, HTML5, CSS3, Tailwind CSS, Bootstrap, Sass. Backend y APIs: Node.js, Express, Flask, FastAPI, REST APIs. Bases de datos: PostgreSQL, MySQL, MongoDB, SQLite. DevOps y Cloud: Docker, AWS, Azure, Google Cloud, GitHub Actions, Linux, Nginx, Vercel. Ciberseguridad: Kali Linux, Wireshark, Burp Suite, Metasploit. Herramientas: Git, GitHub, VS Code, Postman, Figma, npm." />
 </p>
 
 <p align="center">
-  <img src="assets/actividad.svg" width="100%" alt="Actividad en GitHub de los últimos 12 meses: contribuciones, rachas y repositorios públicos. Se actualiza sola cada día." />
+  <img src="assets/actividad.svg" width="100%" alt="Mi actividad en GitHub de los últimos 12 meses: contribuciones, rachas y repositorios públicos. Se actualiza sola cada día." />
 </p>
 
 <p align="center">
-  <img src="assets/contacto.svg" width="100%" alt="Contacto: construyamos algo juntos. Mi bandeja de entrada está siempre abierta para nuevas ideas, proyectos u oportunidades." />
+  <img src="assets/contacto.svg" width="100%" alt="Construyamos algo juntos. Mi bandeja de entrada está siempre abierta para nuevas ideas, proyectos u oportunidades." />
 </p>
 
 <p align="center">

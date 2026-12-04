@@ -23,10 +23,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Dibujar la serpiente de contribuciones (Platane/snk)
+        uses: Platane/snk/svg-only@v3
+        continue-on-error: true # si falla, la tarjeta de actividad se actualiza igual
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          # colores iguales al mapa de calor de scripts/actividad.mjs (NIVEL) y serpiente en BLANCO
+          outputs: |
+            .snk/serpiente.svg?color_snake=#F5F8FF&color_dots=#FFFFFF0F,#1E4FA8,#2F6FE0,#4F9BFF,#8EC5FF&color_dot_border=#00000000
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Generar las tarjetas de actividad (escritorio y celular)
+      - name: Generar las tarjetas de actividad y la serpiente (escritorio y celular)
         run: node scripts/actividad.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -35,7 +43,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/actividad.svg assets/movil/actividad.svg
+          git add assets/
           if git diff --cached --quiet; then
             echo "Sin cambios"
           else

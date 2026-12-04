@@ -1,7 +1,8 @@
 // Genera assets/actividad.svg con datos reales de GitHub.
 // Lo ejecuta cada día .github/workflows/actividad.yml (necesita GITHUB_TOKEN).
 // Usa las mismas fuentes que el resto de imágenes (scripts/fuentes.css, lo crea generar_imagenes.py).
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+// Si el flujo dejó la serpiente de Platane/snk en .snk/serpiente.svg, también arma assets/serpiente.svg.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -211,6 +212,59 @@ export function renderMovil(u, hoy = new Date()) {
   ]);
 }
 
+// Serpiente: toma el SVG que dibuja Platane/snk y lo mete en una tarjeta igual a las demás.
+// snk usa clases cortas (.c, .s, .u…) y la .s choca con nuestra serif, así que a todas sus
+// clases y animaciones se les pone el prefijo "k" antes de anidarlo.
+export function aislarSerpiente(raw) {
+  const vb = raw.match(/viewBox="([^"]+)"/)?.[1];
+  const css = raw.match(/<style>([\s\S]*?)<\/style>/)?.[1];
+  const ini = raw.indexOf('</style>');
+  const fin = raw.lastIndexOf('</svg>');
+  if (!vb || !css || ini < 0 || fin < ini) throw new Error('el SVG de snk no tiene el formato esperado');
+  const estilo = css
+    .replace(/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '')
+    .replace(/\.([a-z][a-z0-9]*)/gi, '.k$1')
+    .replace(/@keyframes\s+([a-z][a-z0-9]*)/gi, '@keyframes k$1')
+    .replace(/animation-name:\s*([a-z][a-z0-9]*)/gi, 'animation-name:k$1');
+  const cuerpo = raw
+    .slice(ini + '</style>'.length, fin)
+    .replace(/class="([^"]*)"/g, (_, c) => `class="${c.trim().split(/\s+/).map((t) => `k${t}`).join(' ')}"`);
+  const caja = vb.trim().split(/[\s,]+/).map(Number);
+  if (caja.length !== 4 || caja.some(Number.isNaN)) throw new Error(`viewBox raro: ${vb}`);
+  return { caja, estilo, cuerpo };
+}
+
+export function renderSerpiente(raw, movil = false) {
+  const { caja, estilo, cuerpo } = aislarSerpiente(raw);
+  const [vx, vy, vw, vh] = caja;
+  const W = movil ? 480 : 1000;
+  const P = movil ? 28 : 56;
+  // La cuadrícula de snk empieza en x = 0 y mide vw - 32 (deja 16 de margen a cada lado para la serpiente)
+  const escala = (W - 2 * P) / (vw - 2 * 16);
+  const x = P + vx * escala;
+  const y = movil ? 12 : 22;
+  const ancho = vw * escala;
+  const alto = vh * escala;
+  const r = (n) => Math.round(n * 10) / 10;
+  const b = [
+    '<!-- Serpiente dibujada con https://github.com/Platane/snk (MIT) -->',
+    `<svg x="${r(x)}" y="${y}" width="${r(ancho)}" height="${r(alto)}" viewBox="${caja.join(' ')}"><style>${estilo}</style>${cuerpo}</svg>`,
+  ];
+  const linea = r(y + alto + (movil ? 12 : 18));
+  const H = Math.round(linea + (movil ? 46 : 56));
+  const base = H - (movil ? 22 : 26);
+  b.push(`<path d="M${P} ${linea}h${W - 2 * P}" stroke="#fff" stroke-opacity=".08"/>`);
+  b.push(`<text x="${P}" y="${base}" font-size="${movil ? 12 : 13}" fill="${TENUE}">La serpiente se come mi último año de contribuciones</text>`);
+  if (!movil) b.push(`<text x="${W - P}" y="${base}" font-size="13" fill="${TENUE}" text-anchor="end">Se actualiza sola cada día</text>`);
+  const alt =
+    'Animación: una serpiente recorre mi gráfica de contribuciones de GitHub del último año y se come cada día con código. ' +
+    'Se actualiza sola cada día.';
+  const orbes = movil
+    ? [['o1', 430, 10, 200, 'ob'], ['o2', 40, H, 180, 'oc']]
+    : [['o1', 880, 10, 320, 'ob'], ['o2', 90, H, 280, 'oc']];
+  return marco(W, H, movil ? 20 : 24, b, alt, orbes, true);
+}
+
 function fechaRD(hoy) {
   return new Intl.DateTimeFormat('es-DO', {
     timeZone: 'America/Santo_Domingo',
@@ -229,8 +283,9 @@ function tituloAlt(u, actual, mejor, fecha) {
   );
 }
 
-function marco(W, H, rx, b, titulo, orbes) {
-  const fuentes = readFileSync(join(RAIZ, 'scripts', 'fuentes.css'), 'utf8').trim();
+function marco(W, H, rx, b, titulo, orbes, soloSans = false) {
+  let fuentes = readFileSync(join(RAIZ, 'scripts', 'fuentes.css'), 'utf8').trim();
+  if (soloSans) fuentes = (fuentes.match(/@font-face\{[^}]*font-family:JDSans[^}]*\}/) ?? [''])[0]; // la serpiente solo usa la sans
   const circulos = orbes.map(([c, x, y, r, g]) => `<circle class="${c}" cx="${x}" cy="${y}" r="${r}" fill="url(#${g})"/>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="ti">
 <title id="ti">${titulo}</title>
@@ -258,4 +313,18 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   mkdirSync(join(RAIZ, 'assets', 'movil'), { recursive: true });
   writeFileSync(join(RAIZ, 'assets', 'movil', 'actividad.svg'), renderMovil(u));
   console.log('assets/actividad.svg y assets/movil/actividad.svg actualizados');
+
+  const snk = join(RAIZ, '.snk', 'serpiente.svg');
+  if (existsSync(snk)) {
+    try {
+      const raw = readFileSync(snk, 'utf8');
+      writeFileSync(join(RAIZ, 'assets', 'serpiente.svg'), renderSerpiente(raw));
+      writeFileSync(join(RAIZ, 'assets', 'movil', 'serpiente.svg'), renderSerpiente(raw, true));
+      console.log('assets/serpiente.svg y assets/movil/serpiente.svg actualizados');
+    } catch (e) {
+      console.warn(`No se pudo armar la serpiente (se queda la de ayer): ${e.message}`);
+    }
+  } else {
+    console.warn('No hay .snk/serpiente.svg: la serpiente se queda como estaba');
+  }
 }

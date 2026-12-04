@@ -53,7 +53,7 @@ def usar(fam, texto):
 def fuente_b64(fam, texto):
     clave = (fam, texto)
     if clave not in _b64:
-        f = TTFont(FUENTES[fam])
+        f = TTFont(FUENTES[fam], recalcTimestamp=False)  # sin fecha nueva: misma salida en cada corrida
         o = subset.Options()
         o.flavor = "woff2"
         o.layout_features = ["*"]
@@ -348,11 +348,9 @@ DESTACADOS = [  # cuadrícula del banner
 def banner():
     W, H = 1000, 486
     b = []
-    # identidad
-    b.append('<rect x="56" y="50" width="46" height="46" rx="14" fill="#2F6BFF"/>')
-    b.append(t(79, 82, "jd", 31, 400, "#FFFFFF", fam="s", anchor="middle"))
-    b.append(t(116, 69, "José Junior Durán Contreras", 15.5, 600, BLANCO))
-    b.append(t(116, 90, "@JoseJuniorDuran", 13, 400, TENUE))
+    # identidad (solo nombre y usuario, sin monograma)
+    b.append(t(P, 70, "José Junior Durán Contreras", 17, 600, BLANCO))
+    b.append(t(P, 91, "@JoseJuniorDuran", 13.5, 400, TENUE))
     lugar = "República Dominicana"
     cw = 12 + 16 + 8 + medir(lugar, 13.5, 500) + 16
     cx = W - P - cw
@@ -588,10 +586,8 @@ MW, MP = 480, 28
 def banner_movil():
     W = MW
     b = []
-    b.append(f'<rect x="{MP}" y="30" width="42" height="42" rx="13" fill="#2F6BFF"/>')
-    b.append(t(MP + 21, 59, "jd", 28, 400, "#FFFFFF", fam="s", anchor="middle"))
-    b.append(t(MP + 56, 47, "José Junior Durán Contreras", 15, 600, BLANCO))
-    b.append(t(MP + 56, 66, "@JoseJuniorDuran", 12.5, 400, TENUE))
+    b.append(t(MP, 50, "José Junior Durán Contreras", 16.5, 600, BLANCO))
+    b.append(t(MP, 70, "@JoseJuniorDuran", 13, 400, TENUE))
     lugar = "República Dominicana"
     cw = 12 + 15 + 8 + medir(lugar, 13, 500) + 14
     b.append(vidrio(MP, 92, round(cw, 1), 30, rx=15))

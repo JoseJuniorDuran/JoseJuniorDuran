@@ -537,10 +537,10 @@ function estadoSistema(c, th, x, y, it, tam) {
 function tarjetaTrabajo(th) {
   const W = config.work;
   const items = W.items.slice(0, 6);
-  const cols = 3;
+  const cols = Math.min(3, items.length);
   const hueco = 16;
   const TW = (1280 - 96 - hueco * (cols - 1)) / cols;
-  const TH = 214;
+  const TH = cols === 1 ? 168 : 214; // un solo sistema: una franja a lo ancho
   const filas = Math.ceil(items.length / cols);
   const y0 = 128;
   const c = new Card(th, 1280, y0 + filas * TH + (filas - 1) * hueco + 48, 12);
@@ -550,8 +550,11 @@ function tarjetaTrabajo(th) {
     c.t(1232, 98, W.note, { size: 16, fill: th.muted, anchor: 'end', cls: c.anim('fade', 0.4) }),
   );
   items.forEach((it, i) => {
-    const x = 48 + (i % cols) * (TW + hueco);
-    const y = y0 + Math.floor(i / cols) * (TH + hueco);
+    // Si la última fila no se llena, se centra.
+    const fila = Math.floor(i / cols);
+    const enFila = fila === filas - 1 ? items.length - fila * cols : cols;
+    const x = 48 + ((cols - enFila) * (TW + hueco)) / 2 + (i % cols) * (TW + hueco);
+    const y = y0 + fila * (TH + hueco);
     const desc = wrap(it.description, Math.floor((TW - 48) / (16 * CW)), 3);
     const stack = clip(it.stack.join(' · '), Math.floor((TW - 48) / (15 * CW)));
     c.add(
@@ -1165,7 +1168,7 @@ if (config.work?.items?.length) await guardar('work', tarjetaTrabajo, trabajoMov
 await guardar('stats', tarjetaEstadisticas, estadisticasMovil, 'Estadísticas', ALT.stats);
 await guardar('languages', tarjetaLenguajes, lenguajesMovil, 'Lenguajes', ALT.languages);
 await guardar('streak', tarjetaRacha, rachaMovil, 'Racha', ALT.streak);
-await guardar('projects', tarjetaProyectosTitulo, proyectosTituloMovil, 'Proyectos', ALT.projects);
+if (config.projects.length) await guardar('projects', tarjetaProyectosTitulo, proyectosTituloMovil, 'Proyectos', ALT.projects);
 const proyectos = [];
 for (const [i, p] of config.projects.entries()) {
   const info = infoProyecto(p);
@@ -1211,7 +1214,7 @@ ${centro(img('stack', '100%', ALT.stack))}
 ${config.work?.items?.length ? centro(img('work', '100%', ALT.work)) : ''}
 ${centro(img('stats', '49%', ALT.stats), img('languages', '49%', ALT.languages))}
 ${centro(img('streak', '100%', ALT.streak))}
-${centro(img('projects', '100%', ALT.projects))}
+${config.projects.length ? centro(img('projects', '100%', ALT.projects)) : ''}
 ${pares.join('\n')}
 ${centro(...enlaces.map((l) => enlace(l.url, img(l.id, anchoEnlace, l.alt))))}
 ${centro(img('footer', '100%', ALT.footer))}

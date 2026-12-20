@@ -5,55 +5,99 @@
   "role": "Full Stack Developer web y móvil",
   "location": "Santo Domingo, República Dominicana",
   "timezone": "America/Santo_Domingo",
-
   "photo": {
     "file": "photo.jpg",
-    "crop": { "left": 142, "top": 0, "size": 200 },
+    "crop": {
+      "left": 142,
+      "top": 0,
+      "size": 200
+    },
     "backgroundTolerance": 14
   },
-
   "about": [
-    { "message": "feat: sistemas web en producción para negocios de RD", "date": "hoy" },
-    { "message": "study: Desarrollo de Software en el ITLA (redes y bases de datos)", "date": "esta semana" },
-    { "message": "ship: Préstamos RD, modelo E-R y relacional en SQL Server", "date": "dic 2026" },
-    { "message": "init: primer commit en GitHub", "date": "ago 2023" }
+    {
+      "message": "feat: sistemas web en producción para negocios de RD",
+      "date": "hoy"
+    },
+    {
+      "message": "study: Desarrollo de Software en el ITLA (redes y bases de datos)",
+      "date": "esta semana"
+    },
+    {
+      "message": "init: primer commit en GitHub",
+      "date": "ago 2023"
+    }
   ],
-
   "stack": [
-    { "name": "Java", "icon": "openjdk" },
-    { "name": "Spring Boot", "icon": "springboot" },
-    { "name": "Angular", "icon": "angular" },
-    { "name": "TypeScript", "icon": "typescript" },
-    { "name": "React", "icon": "react" },
-    { "name": "Next.js", "icon": "nextdotjs" },
-    { "name": "Node.js", "icon": "nodedotjs" },
-    { "name": "Express", "icon": "express" },
-    { "name": "Python", "icon": "python" },
-    { "name": "Flutter", "icon": "flutter" },
-    { "name": "Firebase", "icon": "firebase" },
-    { "name": "MySQL", "icon": "mysql" },
-    { "name": "PostgreSQL", "icon": "postgresql" },
-    { "name": "Docker", "icon": "docker" },
-    { "name": "Nginx", "icon": "nginx" },
-    { "name": "Linux", "icon": "linux" }
+    {
+      "name": "Java",
+      "icon": "openjdk"
+    },
+    {
+      "name": "Spring Boot",
+      "icon": "springboot"
+    },
+    {
+      "name": "Angular",
+      "icon": "angular"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript"
+    },
+    {
+      "name": "React",
+      "icon": "react"
+    },
+    {
+      "name": "Next.js",
+      "icon": "nextdotjs"
+    },
+    {
+      "name": "Node.js",
+      "icon": "nodedotjs"
+    },
+    {
+      "name": "Express",
+      "icon": "express"
+    },
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "Flutter",
+      "icon": "flutter"
+    },
+    {
+      "name": "Firebase",
+      "icon": "firebase"
+    },
+    {
+      "name": "MySQL",
+      "icon": "mysql"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "postgresql"
+    },
+    {
+      "name": "Docker",
+      "icon": "docker"
+    },
+    {
+      "name": "Nginx",
+      "icon": "nginx"
+    },
+    {
+      "name": "Linux",
+      "icon": "linux"
+    }
   ],
-
   "work": {
-    "title": "Lo que construyo",
-    "note": "código privado · sin nombres de clientes",
+    "title": "Proyecto destacado",
+    "note": "repositorio privado",
     "items": [
-      {
-        "name": "Plataformas de sorteos",
-        "status": "en producción",
-        "live": true,
-        "description": "Ventas en línea, pagos, boletos, panel de administración e impresión térmica.",
-        "stack": [
-          "Spring Boot",
-          "Angular",
-          "MySQL",
-          "Nginx"
-        ]
-      },
       {
         "name": "Conducete",
         "status": "en desarrollo",
@@ -63,89 +107,37 @@
           "Riverpod",
           "CI"
         ]
-      },
-      {
-        "name": "Enlace 809",
-        "status": "MVP",
-        "description": "Orientación ciudadana: guías de trámites, cuentas con 2FA y asistente de chat.",
-        "stack": [
-          "Next.js",
-          "Express",
-          "MySQL"
-        ]
-      },
-      {
-        "name": "Facturación",
-        "status": "uso interno",
-        "description": "Facturas con ITBIS, abonos, PDF, reportes y usuarios con roles.",
-        "stack": [
-          "React",
-          "Firebase",
-          "PWA"
-        ]
-      },
-      {
-        "name": "Control de clientes",
-        "status": "uso interno",
-        "description": "Mensualidades, recibos en PDF, gastos de servidores y avisos por WhatsApp.",
-        "stack": [
-          "React",
-          "Firebase",
-          "Recharts"
-        ]
-      },
-      {
-        "name": "Corrector de boletos OMR",
-        "status": "a medida",
-        "description": "Ajusta la geometría de lectura de boletos en PDF sin tocar el arte.",
-        "stack": [
-          "Python",
-          "PyMuPDF"
-        ]
       }
     ]
   },
-
-  "projects": [
+  "projects": [],
+  "links": [
     {
-      "repo": "Bot-WhatsApp",
-      "description": "Bot para administrar grupos de WhatsApp: menciona a todos los miembros o solo a los administradores, con control de sesiones y protección contra bloqueos.",
-      "language": "JavaScript",
-      "tags": ["node", "whatsapp", "automatización"]
+      "label": "GitHub",
+      "handle": "@JoseJuniorDuran",
+      "url": "https://github.com/JoseJuniorDuran",
+      "icon": "github"
     },
     {
-      "repo": "ruleta-pro-2025",
-      "description": "Aplicación web de sorteos con carrusel animado, partículas y confeti. Corre en el navegador, sin instalar nada.",
-      "language": "CSS",
-      "tags": ["html", "css", "javascript"]
+      "label": "LinkedIn",
+      "handle": "jose-junior-duran-contreras",
+      "url": "https://www.linkedin.com/in/jose-junior-duran-contreras",
+      "icon": "linkedin"
     },
     {
-      "repo": "prestamos-rd-diagramas",
-      "description": "Diagramas E-R y relacional del proyecto final de Introducción a la Base de Datos (Préstamos RD) en el ITLA.",
-      "language": "TSQL",
-      "tags": ["sql server", "modelado", "itla"]
-    },
-    {
-      "repo": "JoseJuniorDuran",
-      "description": "Este perfil: tarjetas SVG animadas hechas con Node.js que GitHub Actions vuelve a dibujar cada día con mis datos reales.",
-      "language": "JavaScript",
-      "tags": ["svg", "github actions", "node"]
+      "label": "Correo",
+      "handle": "josejuniorduran13@gmail.com",
+      "url": "mailto:josejuniorduran13@gmail.com",
+      "icon": "mail"
     }
   ],
-
-  "links": [
-    { "label": "GitHub", "handle": "@JoseJuniorDuran", "url": "https://github.com/JoseJuniorDuran", "icon": "github" },
-    { "label": "LinkedIn", "handle": "jose-junior-duran-contreras", "url": "https://www.linkedin.com/in/jose-junior-duran-contreras", "icon": "linkedin" },
-    { "label": "Correo", "handle": "josejuniorduran13@gmail.com", "url": "mailto:josejuniorduran13@gmail.com", "icon": "mail" }
-  ],
-
   "languages": {
-    "exclude": ["JoseJuniorDuran"],
+    "exclude": [
+      "JoseJuniorDuran"
+    ],
     "top": 4
   },
-
-  "english": "I'm José Junior Durán Contreras, a full stack web and mobile developer from Santo Domingo, Dominican Republic. I build and run production web systems for local businesses (Spring Boot, Angular, React, Node.js, MySQL, Docker and Nginx on Linux servers) and I study Software Development at ITLA. Most of that client work lives in private repositories; the public ones are listed below.",
-
+  "english": "I'm José Junior Durán Contreras, a full stack web and mobile developer from Santo Domingo, Dominican Republic. I build and run production web systems for local businesses (Spring Boot, Angular, React, Node.js, MySQL, Docker and Nginx on Linux servers) and I study Software Development at ITLA.",
   "theme": {
     "light": {
       "card": "#F6F8FC",
@@ -154,8 +146,22 @@
       "accent": "#2F6FE0",
       "text": "#0B1630",
       "muted": "#5A6A86",
-      "squares": ["#E3E9F3", "#BCD4F8", "#79A9F2", "#2F6FE0", "#1546A3"],
-      "face": ["#0C2860", "#163F94", "#245ECF", "#4682EA", "#6C9EF0", "#97BBF5", "#C3D7FA"]
+      "squares": [
+        "#E3E9F3",
+        "#BCD4F8",
+        "#79A9F2",
+        "#2F6FE0",
+        "#1546A3"
+      ],
+      "face": [
+        "#0C2860",
+        "#163F94",
+        "#245ECF",
+        "#4682EA",
+        "#6C9EF0",
+        "#97BBF5",
+        "#C3D7FA"
+      ]
     },
     "dark": {
       "card": "#0B1220",
@@ -164,8 +170,22 @@
       "accent": "#6FA8FF",
       "text": "#F2F6FF",
       "muted": "#8D9CB8",
-      "squares": ["#141E31", "#173A75", "#1E56C0", "#3B82F6", "#8EC5FF"],
-      "face": ["#22427C", "#2752A6", "#2F6FE0", "#5592F2", "#80B2F8", "#ABCEFB", "#D9E9FE"]
+      "squares": [
+        "#141E31",
+        "#173A75",
+        "#1E56C0",
+        "#3B82F6",
+        "#8EC5FF"
+      ],
+      "face": [
+        "#22427C",
+        "#2752A6",
+        "#2F6FE0",
+        "#5592F2",
+        "#80B2F8",
+        "#ABCEFB",
+        "#D9E9FE"
+      ]
     }
   }
 }

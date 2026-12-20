@@ -21,12 +21,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/stats-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/stats-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg" /><img src="profile/cards/stats-light.svg" width="49%" alt="Estadísticas de GitHub (datos de ejemplo): 640 commits, 12 pull requests, 5 issues, 2 estrellas y 4 repositorios públicos." /></picture>
-  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/languages-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/languages-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg" /><img src="profile/cards/languages-light.svg" width="49%" alt="Lenguajes en mis repos públicos (datos de ejemplo): JavaScript 48%, CSS 28%, HTML 17%, TSQL 7%." /></picture>
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/stats-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/stats-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg" /><img src="profile/cards/stats-light.svg" width="49%" alt="Estadísticas de GitHub: 50 commits, 1 pull requests, 1 issues, 2 estrellas y 4 repositorios públicos." /></picture>
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/languages-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/languages-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg" /><img src="profile/cards/languages-light.svg" width="49%" alt="Lenguajes en mis repos públicos: TSQL 78%, JavaScript 9%, CSS 8%, HTML 4%, Otros 1%." /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/streak-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/streak-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" /><img src="profile/cards/streak-light.svg" width="100%" alt="Gráfica de contribuciones del último año (datos de ejemplo): 1,197 contribuciones, racha actual de 3 días y mejor racha de 8 días (10 mar - 17 mar 2026)." /></picture>
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/streak-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/streak-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" /><img src="profile/cards/streak-light.svg" width="100%" alt="Gráfica de contribuciones del último año: 1,684 contribuciones, racha actual de 2 días y mejor racha de 16 días (28 nov - 13 dic 2026)." /></picture>
 </p>
 
 <p align="center">

@@ -106,7 +106,8 @@
           "Flutter",
           "Riverpod",
           "CI"
-        ]
+        ],
+        "logo": "logos/conducete.svg"
       }
     ]
   },

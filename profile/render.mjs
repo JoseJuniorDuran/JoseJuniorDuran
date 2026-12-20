@@ -517,6 +517,38 @@ function tarjetaStack(th) {
 }
 
 // ------------------------------------------------------------------ 3b. sistemas (trabajo privado)
+// Logos propios (SVG de Illustrator): se incrustan dentro de la tarjeta, sin archivos externos.
+// Las clases de color se pasan a fill y lo que no tiene color toma el del texto del tema.
+const LOGOS = new Map();
+for (const it of config.work?.items ?? []) {
+  if (!it.logo || LOGOS.has(it.logo)) continue;
+  const svg = await readFile(path.join(DIR, it.logo), 'utf8');
+  const vb = svg.match(/viewBox="([\d.\s-]+)"/)[1].trim().split(/\s+/).map(Number);
+  const colores = Object.fromEntries([...svg.matchAll(/\.(st\d+)\s*\{([^}]*)\}/g)].map(([, k, css]) => [k, css]));
+  const cuerpo = svg
+    .replace(/^[\s\S]*?<\/defs>/, '')
+    .replace(/<\/svg>\s*$/, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/\s+id="[^"]*"/g, '')
+    .replace(/<line class="st\d+"[^>]*\/>/g, '') // guías sueltas del archivo de diseño
+    .replace(/class="(st\d+)"/g, (_, k) => {
+      const fill = colores[k]?.match(/fill:\s*(#[0-9a-fA-F]{3,6}|none)/)?.[1];
+      return fill ? `fill="${fill}"` : '';
+    })
+    .replace(/\s+/g, ' ')
+    .trim();
+  LOGOS.set(it.logo, { vb, cuerpo });
+}
+function logo(ruta, x, y, alto, color) {
+  const { vb, cuerpo } = LOGOS.get(ruta);
+  const e = alto / vb[3];
+  return `<g transform="translate(${f2(x - vb[0] * e)} ${f2(y - vb[1] * e)}) scale(${f2(e)})" fill="${color}">${cuerpo}</g>`;
+}
+const anchoLogo = (ruta, alto) => {
+  const { vb } = LOGOS.get(ruta);
+  return (vb[2] / vb[3]) * alto;
+};
+
 // El código es privado: se muestran tipo, estado y stack, sin nombres de clientes.
 function estadoSistema(c, th, x, y, it, tam) {
   if (it.live) {
@@ -540,7 +572,7 @@ function tarjetaTrabajo(th) {
   const cols = Math.min(3, items.length);
   const hueco = 16;
   const TW = (1280 - 96 - hueco * (cols - 1)) / cols;
-  const TH = cols === 1 ? 168 : 214; // un solo sistema: una franja a lo ancho
+  const TH = cols === 1 ? 204 : 214; // un solo sistema: una franja a lo ancho
   const filas = Math.ceil(items.length / cols);
   const y0 = 128;
   const c = new Card(th, 1280, y0 + filas * TH + (filas - 1) * hueco + 48, 12);
@@ -561,8 +593,8 @@ function tarjetaTrabajo(th) {
       `<g transform="translate(${f2(x)} ${y})"><g class="${c.anim('fade', 0.3 + i * 0.15)}">` +
         `<rect x=".5" y=".5" width="${f2(TW - 1)}" height="${TH - 1}" rx="14" fill="${th.tile}" stroke="${th.border}"/>` +
         estadoSistema(c, th, 24, 42, it, 15) +
-        c.t(24, 80, clip(it.name, Math.floor((TW - 48) / (21 * CW))), { size: 21, weight: 700 }) +
-        desc.map((l, k) => c.t(24, 112 + k * 24, l, { size: 16, fill: th.muted })).join('') +
+        (it.logo ? logo(it.logo, 24, 58, cols === 1 ? 44 : 30, th.text) : c.t(24, 80, clip(it.name, Math.floor((TW - 48) / (21 * CW))), { size: 21, weight: 700 })) +
+        desc.map((l, k) => c.t(24, (it.logo && cols === 1 ? 134 : 112) + k * 24, l, { size: 16, fill: th.muted })).join('') +
         c.t(24, TH - 22, stack, { size: 15, fill: th.accent }) +
         '</g></g>',
     );
@@ -576,7 +608,7 @@ function trabajoMovil(th) {
   const TW = 640 - 64;
   const max = Math.floor((TW - 40) / (17 * CW));
   const bloques = items.map((it) => ({ it, desc: wrap(it.description, max, 3) }));
-  const alto = (b) => 98 + (b.desc.length - 1) * 25 + 56;
+  const alto = (b) => (b.it.logo ? 112 : 98) + (b.desc.length - 1) * 25 + 56;
   const y0 = 156;
   let total = y0;
   for (const b of bloques) total += alto(b) + 14;
@@ -593,8 +625,8 @@ function trabajoMovil(th) {
       `<g transform="translate(32 ${y})"><g class="${c.anim('fade', 0.3 + i * 0.12)}">` +
         `<rect x=".5" y=".5" width="${TW - 1}" height="${h - 1}" rx="14" fill="${th.tile}" stroke="${th.border}"/>` +
         estadoSistema(c, th, 20, 36, b.it, 17) +
-        c.t(20, 70, clip(b.it.name, Math.floor((TW - 40) / (21 * CW))), { size: 21, weight: 700 }) +
-        b.desc.map((l, k) => c.t(20, 100 + k * 25, l, { size: 17, fill: th.muted })).join('') +
+        (b.it.logo ? logo(b.it.logo, 20, 50, 34, th.text) : c.t(20, 70, clip(b.it.name, Math.floor((TW - 40) / (21 * CW))), { size: 21, weight: 700 })) +
+        b.desc.map((l, k) => c.t(20, (b.it.logo ? 114 : 100) + k * 25, l, { size: 17, fill: th.muted })).join('') +
         c.t(20, h - 20, clip(b.it.stack.join(' · '), max), { size: 17, fill: th.accent }) +
         '</g></g>',
     );

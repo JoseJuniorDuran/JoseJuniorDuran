@@ -57,13 +57,15 @@ query($login: String!) {
 const u = (await gql(PRINCIPAL, { login })).user;
 if (!u) throw new Error(`No existe el usuario ${login}`);
 
-// Commits de toda la historia: un contributionsCollection por año.
+// Historia completa: un contributionsCollection por año. El calendario de cada año incluye las
+// contribuciones a repos privados (sin nombres), como la gráfica del perfil.
 const años = u.contributionsCollection.contributionYears;
 const porAño = años
-  .map((a) => `y${a}: contributionsCollection(from: "${a}-01-01T00:00:00Z", to: "${a}-12-31T23:59:59Z") { totalCommitContributions }`)
+  .map((a) => `y${a}: contributionsCollection(from: "${a}-01-01T00:00:00Z", to: "${a}-12-31T23:59:59Z") { totalCommitContributions contributionCalendar { totalContributions } }`)
   .join('\n');
 const hist = (await gql(`query($login: String!) { user(login: $login) { ${porAño} } }`, { login })).user;
 const commits = años.reduce((s, a) => s + hist[`y${a}`].totalCommitContributions, 0);
+const contribuciones = años.reduce((s, a) => s + hist[`y${a}`].contributionCalendar.totalContributions, 0);
 
 const NIVEL = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
 const cal = u.contributionsCollection.contributionCalendar;
@@ -81,6 +83,8 @@ const datos = {
   user: { login: u.login, name: u.name, createdAt: u.createdAt, followers: u.followers.totalCount },
   totals: {
     commits,
+    contributions: contribuciones,
+    years: años.length,
     pullRequests: u.pullRequests.totalCount,
     issues: u.issues.totalCount,
     stars: repos.reduce((s, r) => s + r.stargazerCount, 0),
@@ -112,6 +116,6 @@ const datos = {
 await mkdir(path.join(DIR, 'data'), { recursive: true });
 await writeFile(path.join(DIR, 'data', 'github.json'), JSON.stringify(datos, null, 2) + '\n');
 console.log(
-  `Datos guardados: ${datos.calendar.total} contribuciones en 12 meses, ${commits} commits, ` +
+  `Datos guardados: ${contribuciones} contribuciones en total, ${datos.calendar.total} en 12 meses, ${commits} commits, ` +
     `${datos.totals.repos} repos públicos, ${datos.languages.length} lenguajes.`,
 );

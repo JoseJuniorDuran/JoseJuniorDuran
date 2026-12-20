@@ -271,7 +271,7 @@ function datosDeEjemplo() {
   return {
     sample: true,
     fetchedAt: null,
-    totals: { commits: 640, pullRequests: 12, issues: 5, stars: 2, repos: 4, privateContributions: 0 },
+    totals: { commits: 640, contributions: 2400, years: 4, pullRequests: 12, issues: 5, stars: 2, repos: 4, privateContributions: 0 },
     calendar: { total: dias.reduce((s, d) => s + d.count, 0), days: dias },
     languages: [
       { name: 'JavaScript', size: 52000 },
@@ -636,19 +636,24 @@ function trabajoMovil(th) {
 }
 
 // ------------------------------------------------------------------ 4. estadísticas
+// Métricas de contribuciones: cuentan también el trabajo en repos privados (sin nombrarlos),
+// así que no dependen de cuántos repos públicos haya.
+function metricas() {
+  const t = data.totals;
+  return [
+    ['total', t.contributions ?? data.calendar.total],
+    ['12 meses', data.calendar.total],
+    ['días activos', data.calendar.days.filter((d) => d.count > 0).length],
+    ['años', t.years ?? 1],
+  ];
+}
+
 function tarjetaEstadisticas(th) {
   const c = new Card(th, 630, 380, 12);
   const S = th.squares;
   c.add(c.prompt(32, 64, 'git stats', 18));
   if (data.sample) c.muestra();
-  const t = data.totals;
-  const m = [
-    ['commits', t.commits],
-    ['PRs', t.pullRequests],
-    ['issues', t.issues],
-    ['estrellas', t.stars],
-    ['repos', t.repos],
-  ];
+  const m = metricas();
   const maxLog = Math.log10(Math.max(...m.map((x) => x[1])) + 1) || 1;
   const bloques = (n) => (n <= 0 ? 0 : Math.max(1, Math.round((10 * Math.log10(n + 1)) / maxLog)));
   const ranura = (630 - 64) / m.length;
@@ -669,7 +674,7 @@ function tarjetaEstadisticas(th) {
       c.t(cx, base + 34, etq, { size: 16, fill: th.muted, anchor: 'middle' }),
     );
   });
-  c.add(c.t(32, 360, 'escala logarítmica · historia completa', { size: 15, fill: th.muted }));
+  c.add(c.t(32, 360, 'contribuciones · escala logarítmica · incluye privado', { size: 15, fill: th.muted }));
   return c;
 }
 
@@ -719,6 +724,81 @@ function tarjetaLenguajes(th) {
     );
   });
   c.add(c.t(316, 324, 'cada cuadro = 1%', { size: 15, fill: th.muted }), c.t(316, 346, 'repos públicos', { size: 15, fill: th.muted }));
+  return c;
+}
+
+// ------------------------------------------------------------------ 5b. días de la semana
+// Sin repos públicos no hay lenguajes que contar: en su lugar, qué parte de mis contribuciones
+// de los últimos 12 meses cae en cada día (lunes primero).
+const NOMBRES_DIA = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
+const NOMBRES_DIA_LARGO = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+function porDia() {
+  const s = Array(7).fill(0);
+  for (const d of data.calendar.days) s[(new Date(d.date + 'T00:00:00Z').getUTCDay() + 6) % 7] += d.count;
+  const total = s.reduce((a, b) => a + b, 0);
+  if (!total) return [];
+  const crudo = s.map((x) => (x / total) * 100);
+  const p = crudo.map(Math.floor);
+  let falta = 100 - p.reduce((a, b) => a + b, 0);
+  crudo
+    .map((v, i) => [v - Math.floor(v), i])
+    .sort((a, b) => b[0] - a[0])
+    .forEach(([, i]) => falta-- > 0 && p[i]++);
+  return p;
+}
+const DIAS = porDia();
+const DIA_FUERTE = DIAS.length ? DIAS.indexOf(Math.max(...DIAS)) : -1;
+const llenosDia = (pct) => (pct <= 0 ? 0 : Math.max(1, Math.round((10 * pct) / Math.max(...DIAS))));
+
+function tarjetaDias(th) {
+  const c = new Card(th, 630, 380, 12);
+  const S = th.squares;
+  c.add(c.prompt(32, 64, 'git activity', 18));
+  if (data.sample) c.muestra();
+  const ranura = (630 - 64) / 7;
+  const base = 300;
+  const bh = 14;
+  const sep = 4;
+  DIAS.forEach((pct, k) => {
+    const cx = 32 + ranura * (k + 0.5);
+    const b = llenosDia(pct);
+    for (let i = 0; i < 10; i++) {
+      const y = base - (i + 1) * (bh + sep) + sep;
+      const lleno = i < b;
+      c.add(
+        `<rect x="${f2(cx - 24)}" y="${y}" width="48" height="${bh}" rx="3" fill="${lleno ? S[1 + Math.floor((i * 4) / 10)] : S[0]}"${lleno ? ` class="${c.anim('drop', 0.2 + k * 0.12 + i * 0.06)}"` : ''}/>`,
+      );
+    }
+    c.add(
+      `<rect x="${f2(cx - 28)}" y="${base + 5}" width="56" height="2" rx="1" fill="${k === DIA_FUERTE ? th.accent : th.border}"/>`,
+      c.t(cx, base - 10 * (bh + sep) - 12, `${pct}%`, { size: 18, weight: 700, anchor: 'middle', cls: c.anim('fade', 0.5 + k * 0.12) }),
+      c.t(cx, base + 34, NOMBRES_DIA[k], { size: 16, fill: k === DIA_FUERTE ? th.accent : th.muted, anchor: 'middle' }),
+    );
+  });
+  c.add(c.t(32, 360, `contribuciones por día · 12 meses · más fuerte: ${NOMBRES_DIA_LARGO[DIA_FUERTE] ?? '-'}`, { size: 15, fill: th.muted }));
+  return c;
+}
+
+function diasMovil(th) {
+  const c = new Card(th, 300, ALTO_PAR_MOVIL, 12);
+  const S = th.squares;
+  c.add(c.prompt(20, 44, 'git activity', 17));
+  DIAS.forEach((pct, k) => {
+    const y = 92 + k * 50;
+    const fuerte = k === DIA_FUERTE;
+    c.add(
+      c.t(20, y, NOMBRES_DIA[k], { size: 17, fill: fuerte ? th.accent : th.muted, cls: c.anim('fade', 0.2 + k * 0.12) }),
+      c.t(280, y, `${pct}%`, { size: 17, weight: 700, anchor: 'end', cls: c.anim('fade', 0.3 + k * 0.12) }),
+    );
+    for (let i = 0; i < 10; i++) {
+      const lleno = i < llenosDia(pct);
+      c.add(
+        `<rect x="${20 + i * 26}" y="${y + 10}" width="22" height="12" rx="3" fill="${lleno ? S[1 + Math.floor((i * 4) / 10)] : S[0]}"${lleno ? ` class="${c.anim('pop', 0.3 + k * 0.12 + i * 0.05)}"` : ''}/>`,
+      );
+    }
+  });
+  c.add(c.t(20, 454, 'por día · 12 meses', { size: 16, fill: th.muted }));
+  if (data.sample) c.muestra(20, ALTO_PAR_MOVIL - 52, 16);
   return c;
 }
 
@@ -970,18 +1050,11 @@ function estadisticasMovil(th) {
   const c = new Card(th, 300, ALTO_PAR_MOVIL, 12);
   const S = th.squares;
   c.add(c.prompt(20, 44, 'git stats', 17));
-  const t = data.totals;
-  const m = [
-    ['commits', t.commits],
-    ['PRs', t.pullRequests],
-    ['issues', t.issues],
-    ['estrellas', t.stars],
-    ['repos', t.repos],
-  ];
+  const m = metricas();
   const maxLog = Math.log10(Math.max(...m.map((x) => x[1])) + 1) || 1;
   const bloques = (n) => (n <= 0 ? 0 : Math.max(1, Math.round((10 * Math.log10(n + 1)) / maxLog)));
   m.forEach(([etq, n], k) => {
-    const y = 96 + k * 68;
+    const y = 100 + k * 84;
     c.add(
       c.t(20, y, etq, { size: 17, fill: th.muted, cls: c.anim('fade', 0.2 + k * 0.15) }),
       c.t(280, y, num(n), { size: 22, weight: 700, anchor: 'end', cls: c.anim('fade', 0.3 + k * 0.15) }),
@@ -993,7 +1066,7 @@ function estadisticasMovil(th) {
       );
     }
   });
-  c.add(c.t(20, 452, 'escala logarítmica', { size: 16, fill: th.muted }));
+  c.add(c.t(20, 430, 'contribuciones', { size: 16, fill: th.muted }), c.t(20, 454, 'escala logarítmica', { size: 16, fill: th.muted }));
   if (data.sample) c.muestra(20, ALTO_PAR_MOVIL - 52, 16);
   return c;
 }
@@ -1167,7 +1240,10 @@ const ALT = {
   about: `git log de mi historia, del más nuevo al más viejo: ${config.about.map((a) => `${a.message} (${a.date})`).join('; ')}.`,
   stack: `Mi stack: ${config.stack.map((s) => s.name).join(', ')}.`,
   work: `${config.work?.title ?? 'Sistemas'} (${config.work?.note ?? ''}): ${(config.work?.items ?? []).map((w) => `${w.name}, ${w.status}: ${w.description} Stack: ${w.stack.join(', ')}.`).join(' ')}`,
-  stats: `Estadísticas de GitHub${marca}: ${num(t.commits)} commits, ${num(t.pullRequests)} pull requests, ${num(t.issues)} issues, ${num(t.stars)} estrellas y ${num(t.repos)} repositorios públicos.`,
+  stats: `Contribuciones en GitHub${marca}, incluido el trabajo en repos privados: ${metricas().map(([e, n]) => `${e} ${num(n)}`).join(', ')}.`,
+  activity: DIAS.length
+    ? `Contribuciones por día de la semana en los últimos 12 meses${marca}: ${DIAS.map((p, k) => `${NOMBRES_DIA_LARGO[k]} ${p}%`).join(', ')}.`
+    : 'Contribuciones por día de la semana: todavía sin datos.',
   languages: LENGUAJES.length
     ? `Lenguajes en mis repos públicos${marca}: ${LENGUAJES.map((l) => `${l.name} ${l.pct}%`).join(', ')}.`
     : 'Lenguajes en mis repos públicos: todavía sin datos.',
@@ -1198,7 +1274,10 @@ await guardar('about', tarjetaSobreMi, sobreMiMovil, 'Sobre mí', ALT.about);
 await guardar('stack', tarjetaStack, stackMovil, 'Stack', ALT.stack);
 if (config.work?.items?.length) await guardar('work', tarjetaTrabajo, trabajoMovil, config.work.title, ALT.work);
 await guardar('stats', tarjetaEstadisticas, estadisticasMovil, 'Estadísticas', ALT.stats);
-await guardar('languages', tarjetaLenguajes, lenguajesMovil, 'Lenguajes', ALT.languages);
+// Con repos públicos se muestran sus lenguajes; sin ellos, los días de la semana.
+const PAR = LENGUAJES.length ? { id: 'languages', alt: ALT.languages } : { id: 'activity', alt: ALT.activity };
+if (LENGUAJES.length) await guardar('languages', tarjetaLenguajes, lenguajesMovil, 'Lenguajes', ALT.languages);
+else await guardar('activity', tarjetaDias, diasMovil, 'Días de la semana', ALT.activity);
 await guardar('streak', tarjetaRacha, rachaMovil, 'Racha', ALT.streak);
 if (config.projects.length) await guardar('projects', tarjetaProyectosTitulo, proyectosTituloMovil, 'Proyectos', ALT.projects);
 const proyectos = [];
@@ -1244,7 +1323,7 @@ ${centro(img('header', '100%', ALT.header))}
 ${centro(img('about', '100%', ALT.about))}
 ${centro(img('stack', '100%', ALT.stack))}
 ${config.work?.items?.length ? centro(img('work', '100%', ALT.work)) : ''}
-${centro(img('stats', '49%', ALT.stats), img('languages', '49%', ALT.languages))}
+${centro(img('stats', '49%', ALT.stats), img(PAR.id, '49%', PAR.alt))}
 ${centro(img('streak', '100%', ALT.streak))}
 ${config.projects.length ? centro(img('projects', '100%', ALT.projects)) : ''}
 ${pares.join('\n')}

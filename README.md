@@ -1,83 +1,62 @@
 <!--
-  Perfil de José Junior Durán Contreras.
-  Las imágenes de assets/ son SVG generados por scripts/generar_imagenes.py
-  (assets/movil/ son las versiones para pantallas de 600 px o menos).
-  Las tarjetas de actividad y la serpiente (dibujada con Platane/snk) se regeneran solas
-  cada día (.github/workflows/actividad.yml).
+  Este README lo escribe profile/render.mjs. Para cambiar textos, stack, proyectos o enlaces
+  edita profile/config.json. GitHub Actions vuelve a leer mis datos y dibujar las tarjetas
+  cada día (.github/workflows/profile-cards.yml).
 -->
 
 <p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="assets/movil/banner.svg" />
-    <img src="assets/banner.svg" width="100%" alt="José Junior Durán Contreras — Software Developer Full Stack (web y móvil) en República Dominicana. Construyo software seguro, escalable y eficiente. Stack principal: TypeScript, React, Next.js, Node.js, Python, PostgreSQL, Tailwind CSS, Docker y Git." />
-  </picture>
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/header-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/header-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg" /><img src="profile/cards/header-light.svg" width="100%" alt="José Junior Durán Contreras, Full Stack Developer web y móvil en Santo Domingo, República Dominicana. Retrato hecho de cuadritos azules junto a su nombre encendido sobre una gráfica de contribuciones." /></picture>
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/jose-junior-duran-contreras"><img src="assets/boton-linkedin.svg" height="44" alt="LinkedIn" /></a>
-  <a href="mailto:josejuniorduran13@gmail.com"><img src="assets/boton-correo.svg" height="44" alt="Correo" /></a>
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/about-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/about-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg" /><img src="profile/cards/about-light.svg" width="100%" alt="git log de mi historia, del más nuevo al más viejo: feat: sistemas web en producción para negocios de RD (hoy); study: Desarrollo de Software en el ITLA (redes y bases de datos) (esta semana); ship: Préstamos RD, modelo E-R y relacional en SQL Server (dic 2026); init: primer commit en GitHub (ago 2023)." /></picture>
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="assets/movil/sobre-mi.svg" />
-    <img src="assets/sobre-mi.svg" width="100%" alt="Quién soy: José Junior Durán Contreras, desarrollador de software Full Stack web y móvil de República Dominicana. Me enfoco en construir soluciones seguras, escalables y eficientes, y estudio Desarrollo de Software en el ITLA. Qué hago: interfaces claras, backend sólido, seguridad primero y código mantenible." />
-  </picture>
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/stack-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/stack-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg" /><img src="profile/cards/stack-light.svg" width="100%" alt="Mi stack: Java, Spring Boot, Angular, TypeScript, React, Next.js, Node.js, Express, Python, Flutter, Firebase, MySQL, PostgreSQL, Docker, Nginx, Linux." /></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/work-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/work-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/work-dark.svg" /><img src="profile/cards/work-light.svg" width="100%" alt="Lo que construyo (código privado · sin nombres de clientes): Plataformas de sorteos, en producción: Ventas en línea, pagos, boletos, panel de administración e impresión térmica. Stack: Spring Boot, Angular, MySQL, Nginx. Conducete, en desarrollo: App móvil de educación vial para conductores y peatones en RD. Stack: Flutter, Riverpod, CI. Enlace 809, MVP: Orientación ciudadana: guías de trámites, cuentas con 2FA y asistente de chat. Stack: Next.js, Express, MySQL. Facturación, uso interno: Facturas con ITBIS, abonos, PDF, reportes y usuarios con roles. Stack: React, Firebase, PWA. Control de clientes, uso interno: Mensualidades, recibos en PDF, gastos de servidores y avisos por WhatsApp. Stack: React, Firebase, Recharts. Corrector de boletos OMR, a medida: Ajusta la geometría de lectura de boletos en PDF sin tocar el arte. Stack: Python, PyMuPDF." /></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/stats-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/stats-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg" /><img src="profile/cards/stats-light.svg" width="49%" alt="Estadísticas de GitHub (datos de ejemplo): 640 commits, 12 pull requests, 5 issues, 2 estrellas y 4 repositorios públicos." /></picture>
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/languages-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/languages-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg" /><img src="profile/cards/languages-light.svg" width="49%" alt="Lenguajes en mis repos públicos (datos de ejemplo): JavaScript 48%, CSS 28%, HTML 17%, TSQL 7%." /></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/streak-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/streak-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" /><img src="profile/cards/streak-light.svg" width="100%" alt="Gráfica de contribuciones del último año (datos de ejemplo): 1,197 contribuciones, racha actual de 3 días y mejor racha de 8 días (10 mar - 17 mar 2026)." /></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/projects-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/projects-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg" /><img src="profile/cards/projects-light.svg" width="100%" alt="Proyectos públicos: 4 repositorios. El trabajo para clientes vive en repos privados." /></picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/JoseJuniorDuran/Bot-WhatsApp"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/project-1-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/project-1-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg" /><img src="profile/cards/project-1-light.svg" width="49%" alt="Bot-WhatsApp: Bot para administrar grupos de WhatsApp: menciona a todos los miembros o solo a los administradores, con control de sesiones y protección contra bloqueos. Lenguaje: JavaScript. Etiquetas: node, whatsapp, automatización." /></picture></a>
+  <a href="https://github.com/JoseJuniorDuran/ruleta-pro-2025"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/project-2-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/project-2-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg" /><img src="profile/cards/project-2-light.svg" width="49%" alt="ruleta-pro-2025: Aplicación web de sorteos con carrusel animado, partículas y confeti. Corre en el navegador, sin instalar nada. Lenguaje: CSS. Etiquetas: html, css, javascript." /></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/JoseJuniorDuran/prestamos-rd-diagramas"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/project-3-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/project-3-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg" /><img src="profile/cards/project-3-light.svg" width="49%" alt="prestamos-rd-diagramas: Diagramas E-R y relacional del proyecto final de Introducción a la Base de Datos (Préstamos RD) en el ITLA. Lenguaje: TSQL. Etiquetas: sql server, modelado, itla." /></picture></a>
+  <a href="https://github.com/JoseJuniorDuran/JoseJuniorDuran"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/project-4-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/project-4-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg" /><img src="profile/cards/project-4-light.svg" width="49%" alt="JoseJuniorDuran: Este perfil: tarjetas SVG animadas hechas con Node.js que GitHub Actions vuelve a dibujar cada día con mis datos reales. Lenguaje: JavaScript. Etiquetas: svg, github actions, node." /></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/JoseJuniorDuran"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/link-1-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/link-1-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg" /><img src="profile/cards/link-1-light.svg" width="32%" alt="GitHub: @JoseJuniorDuran" /></picture></a>
+  <a href="https://www.linkedin.com/in/jose-junior-duran-contreras"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/link-2-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/link-2-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg" /><img src="profile/cards/link-2-light.svg" width="32%" alt="LinkedIn: jose-junior-duran-contreras" /></picture></a>
+  <a href="mailto:josejuniorduran13@gmail.com"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/link-3-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/link-3-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg" /><img src="profile/cards/link-3-light.svg" width="32%" alt="Correo: josejuniorduran13@gmail.com" /></picture></a>
+</p>
+
+<p align="center">
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/footer-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/footer-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg" /><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main, barra de progreso al 100% y &quot;Everything up-to-date&quot;." /></picture>
 </p>
 
 <details>
-<summary><b>🌐 Read it in English</b></summary>
+<summary><b>Read it in English</b></summary>
 <br />
 
-**Who I am.** I'm José Junior Durán Contreras, a **Full Stack web & mobile software developer** from the **Dominican Republic**. I focus on building secure, scalable and efficient solutions. I'm currently studying Software Development at **ITLA (Instituto Tecnológico de Las Américas)**, strengthening my foundations in architecture, best practices and security.
-
-**What I do**
-
-- **Clear interfaces** — fast, accessible web and mobile screens that make sense from the first tap.
-- **Solid backend** — REST APIs and data with Node.js, Python and PostgreSQL, ready for real users.
-- **Security first** — authentication, permissions and protected data by design. Passionate about ethical hacking.
-- **Maintainable code** — SOLID, clean code and an architecture built to grow without breaking.
-
-> *“Simplicity is the ultimate sophistication: code shouldn't just work — it should be readable, efficient and scalable.”*
+I'm José Junior Durán Contreras, a full stack web and mobile developer from Santo Domingo, Dominican Republic. I build and run production web systems for local businesses (Spring Boot, Angular, React, Node.js, MySQL, Docker and Nginx on Linux servers) and I study Software Development at ITLA. Most of that client work lives in private repositories; the public ones are listed below.
 
 </details>
-
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="assets/movil/vision.svg" />
-    <img src="assets/vision.svg" width="100%" alt="Mi visión: “La simplicidad es la máxima sofisticación.” El código no solo debe funcionar: debe ser legible, eficiente y escalable." />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="assets/movil/stack.svg" />
-    <img src="assets/stack.svg" width="100%" alt="Mis herramientas. Lenguajes: Python, JavaScript, TypeScript, C++, C#, SQL, Bash. Frontend: React, Next.js, HTML5, CSS3, Tailwind CSS, Bootstrap, Sass. Backend y APIs: Node.js, Express, Flask, FastAPI, REST APIs. Bases de datos: PostgreSQL, MySQL, MongoDB, SQLite. DevOps y Cloud: Docker, AWS, Azure, Google Cloud, GitHub Actions, Linux, Nginx, Vercel. Ciberseguridad: Kali Linux, Wireshark, Burp Suite, Metasploit. Herramientas: Git, GitHub, VS Code, Postman, Figma, npm." />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="assets/movil/actividad.svg" />
-    <img src="assets/actividad.svg" width="100%" alt="Mi actividad en GitHub de los últimos 12 meses: contribuciones, rachas y repositorios públicos. Se actualiza sola cada día." />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="assets/movil/serpiente.svg" />
-    <img src="assets/serpiente.svg" width="100%" alt="Animación: una serpiente recorre mi gráfica de contribuciones de GitHub del último año y se come cada día con código. Se actualiza sola cada día." />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="assets/movil/contacto.svg" />
-    <img src="assets/contacto.svg" width="100%" alt="Construyamos algo juntos. Mi bandeja de entrada está siempre abierta para nuevas ideas, proyectos u oportunidades." />
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/jose-junior-duran-contreras"><picture><source media="(max-width: 600px)" srcset="assets/movil/linkedin.svg" /><img src="assets/linkedin.svg" width="49%" alt="LinkedIn: José Junior Durán Contreras" /></picture></a>
-  <a href="mailto:josejuniorduran13@gmail.com"><picture><source media="(max-width: 600px)" srcset="assets/movil/correo.svg" /><img src="assets/correo.svg" width="49%" alt="Correo: josejuniorduran13@gmail.com" /></picture></a>
-</p>

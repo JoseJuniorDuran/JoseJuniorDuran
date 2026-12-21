@@ -21,12 +21,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/stats-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/stats-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg" /><img src="profile/cards/stats-light.svg" width="49%" alt="Contribuciones en GitHub, incluido el trabajo en repos privados: total 1,693, 12 meses 1,687, días activos 126, años 4." /></picture>
-  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/activity-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/activity-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/activity-dark.svg" /><img src="profile/cards/activity-light.svg" width="49%" alt="Contribuciones por día de la semana en los últimos 12 meses: lunes 17%, martes 13%, miércoles 10%, jueves 10%, viernes 9%, sábado 21%, domingo 20%." /></picture>
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/stats-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/stats-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg" /><img src="profile/cards/stats-light.svg" width="49%" alt="Contribuciones en GitHub, incluido el trabajo en repos privados: total 1,699, 12 meses 1,693, días activos 126, años 4." /></picture>
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/activity-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/activity-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/activity-dark.svg" /><img src="profile/cards/activity-light.svg" width="49%" alt="Contribuciones por día de la semana en los últimos 12 meses: lunes 17%, martes 13%, miércoles 9%, jueves 10%, viernes 9%, sábado 21%, domingo 21%." /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/streak-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/streak-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" /><img src="profile/cards/streak-light.svg" width="100%" alt="Gráfica de contribuciones del último año: 1,687 contribuciones, racha actual de 2 días y mejor racha de 16 días (28 nov - 13 dic 2026)." /></picture>
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/streak-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/streak-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" /><img src="profile/cards/streak-light.svg" width="100%" alt="Gráfica de contribuciones del último año: 1,693 contribuciones, racha actual de 2 días y mejor racha de 16 días (28 nov - 13 dic 2026)." /></picture>
 </p>
 
 

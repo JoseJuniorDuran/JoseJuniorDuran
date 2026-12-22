@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/streak-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/streak-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" /><img src="profile/cards/streak-light.svg" width="100%" alt="Gráfica de contribuciones del último año: 1,693 contribuciones, racha actual de 2 días y mejor racha de 16 días (28 nov - 13 dic 2026)." /></picture>
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/streak-m-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/streak-m-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" /><img src="profile/cards/streak-light.svg" width="100%" alt="Gráfica de contribuciones del último año: 1,693 contribuciones, racha actual de 0 días y mejor racha de 16 días (28 nov - 13 dic 2026)." /></picture>
 </p>
 
 
